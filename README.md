@@ -13,17 +13,17 @@ FilmFolio is a full-stack web application for discovering movies and managing wa
 ## Features
 
 ### Core functionality
-- **Personalized Watchlists** - Create and manage custom movie watchlists
-- **Movie Discovery** - Browse and search movies powered by The Movie Database (TMDB) API
-- **Optimistic updates** - Updates appear immediately while requests are processed
-- **Secure Authentication** - JWT-based authentication with bcrypt password hashing
+- Personalized Watchlists: Create and manage custom movie watchlists
+- Movie Discovery: Browse and search movies powered by The Movie Database (TMDB) API
+- Optimistic updates: Updates appear immediately while requests are processed
+- Secure Authentication: JWT-based authentication with bcrypt password hashing
 
 ### Technical highlights
-- **Redis caching** - Search results are cached, with direct API requests as a fallback
-- **Responsive design** - Mobile-first UI with Framer Motion animations
-- **RESTful API** - Well-structured backend with Express.js and input validation
-- **Cloud-Ready** - Containerized with Docker and optimized for cloud deployment (Google Cloud Run)
-- **Security controls** - CORS protection, input sanitization, and environment-based configuration
+- Redis caching: Search results are cached, with direct API requests as a fallback
+- Responsive design: Mobile-first UI with Framer Motion animations
+- RESTful API: Well-structured backend with Express.js and input validation
+- Cloud-Ready: Containerized with Docker and optimized for cloud deployment (Google Cloud Run)
+- Security controls: CORS protection, input sanitization, and environment-based configuration
 
 ---
 
@@ -158,7 +158,7 @@ docker run -p 3001:3001 --env-file .env filmfolio-backend
 The application uses Redis for caching:
 - Movie data is cached to reduce TMDB API calls
 - Cache invalidation after relevant changes
-- **Redis fallback**: If Redis is unavailable, the app makes direct API calls
+- Redis fallback: If Redis is unavailable, the app makes direct API calls
 
 ### Security Features
 - JWT-based stateless authentication
