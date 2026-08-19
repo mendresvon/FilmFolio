@@ -1,6 +1,6 @@
-# 🎬 FilmFolio
+# FilmFolio
 
-**Never forget a movie again.** FilmFolio is a modern, full-stack web application that helps users discover, organize, and manage their movie watchlists with a sleek, intuitive interface.
+FilmFolio is a full-stack web application for discovering movies and managing watchlists.
 
 ![React](https://img.shields.io/badge/React-19.1-61DAFB?style=flat&logo=react&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=flat&logo=node.js&logoColor=white)
@@ -10,20 +10,20 @@
 
 ---
 
-## ✨ Features
+## Features
 
-### 🎥 Core Functionality
+### Core functionality
 - **Personalized Watchlists** - Create and manage custom movie watchlists
 - **Movie Discovery** - Browse and search movies powered by The Movie Database (TMDB) API
-- **Real-time Updates** - Seamless user experience with optimistic UI updates
+- **Optimistic updates** - Updates appear immediately while requests are processed
 - **Secure Authentication** - JWT-based authentication with bcrypt password hashing
 
-### 🚀 Technical Highlights
-- **Redis Caching** - High-performance caching layer with graceful fallback mechanisms
-- **Responsive Design** - Modern, mobile-first UI with smooth animations using Framer Motion
+### Technical highlights
+- **Redis caching** - Search results are cached, with direct API requests as a fallback
+- **Responsive design** - Mobile-first UI with Framer Motion animations
 - **RESTful API** - Well-structured backend with Express.js and input validation
 - **Cloud-Ready** - Containerized with Docker and optimized for cloud deployment (Google Cloud Run)
-- **Production-Grade Security** - CORS protection, input sanitization, and secure environment configuration
+- **Security controls** - CORS protection, input sanitization, and environment-based configuration
 
 ---
 
@@ -155,10 +155,10 @@ docker run -p 3001:3001 --env-file .env filmfolio-backend
 ## 🎯 Key Implementation Details
 
 ### Redis Caching Strategy
-The application implements intelligent caching with Redis:
+The application uses Redis for caching:
 - Movie data is cached to reduce TMDB API calls
-- Automatic cache invalidation strategies
-- **Graceful degradation**: If Redis is unavailable, the app seamlessly falls back to direct API calls
+- Cache invalidation after relevant changes
+- **Redis fallback**: If Redis is unavailable, the app makes direct API calls
 
 ### Security Features
 - JWT-based stateless authentication
