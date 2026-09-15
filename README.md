@@ -1,206 +1,129 @@
 # FilmFolio
 
-FilmFolio is a full-stack web application for discovering movies and managing watchlists.
+> A movie manager built for staying connected across distance.
 
-![React](https://img.shields.io/badge/React-19.1-61DAFB?style=flat&logo=react&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=flat&logo=node.js&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?style=flat&logo=mongodb&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-Cache-DC382D?style=flat&logo=redis&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat&logo=docker&logoColor=white)
+When I left the Philippines to study in Taiwan, my little sister was three years old. She is turning eight this year. I do not get to go home often, but whenever I return, watching movies is one of our favorite things to do together.
 
----
+I built FilmFolio for her—a place where we can discover movies, save the ones we want to watch, and keep track of the films we have shared.
 
-## Features
+## What it does
 
-### Core functionality
-- Personalized Watchlists: Create and manage custom movie watchlists
-- Movie Discovery: Browse and search movies powered by The Movie Database (TMDB) API
-- Optimistic updates: Updates appear immediately while requests are processed
-- Secure Authentication: JWT-based authentication with bcrypt password hashing
+- **Discover movies** through search powered by [The Movie Database (TMDB)](https://www.themoviedb.org/).
+- **Create and manage watchlists** for movies we want to watch together.
+- **Keep the experience responsive** with debounced search, optimistic updates, and a mobile-friendly interface.
+- **Protect user accounts** with JWT authentication, bcrypt password hashing, request validation, and environment-based configuration.
 
-### Technical highlights
-- Redis caching: Search results are cached, with direct API requests as a fallback
-- Responsive design: Mobile-first UI with Framer Motion animations
-- RESTful API: Well-structured backend with Express.js and input validation
-- Cloud-Ready: Containerized with Docker and optimized for cloud deployment (Google Cloud Run)
-- Security controls: CORS protection, input sanitization, and environment-based configuration
+## Why I built it
 
----
+FilmFolio started as a personal problem rather than a technical exercise: distance makes it easy to lose track of the small things you share with someone.
 
-## 🛠️ Tech Stack
+The app gave me a reason to design a complete product around a real relationship. The engineering came afterward—building a reliable API, adding caching, containerizing the services, and deploying the system to the cloud.
 
-### Frontend
-- **Framework:** React 19.1 with Vite
-- **Routing:** React Router DOM 7.8
-- **Animations:** Framer Motion
-- **Styling:** CSS Modules with modern design patterns
-- **HTTP Client:** Axios
-- **UI Components:** React Icons, React Type Animation
+## Architecture
 
-### Backend
-- **Runtime:** Node.js with Express 5.1
-- **Database:** MongoDB (Mongoose ODM)
-- **Caching:** Redis (ioredis)
-- **Authentication:** JWT + bcryptjs
-- **Validation:** express-validator
-- **External API:** TMDB (The Movie Database)
+FilmFolio is organized as a React frontend and an Express backend connected through a REST API.
 
-### DevOps
-- **Containerization:** Docker
-- **Environment:** dotenv for configuration management
-- **Development:** Nodemon for hot-reloading
+- **Frontend:** React 19.1 with Vite, React Router, Axios, Framer Motion, and CSS Modules
+- **Backend:** Node.js with Express 5.1, Mongoose, JWT, bcryptjs, and express-validator
+- **Data:** MongoDB Atlas for application data; TMDB for movie metadata
+- **Caching:** Redis with a cache-aside strategy and a one-hour TTL; requests fall back to TMDB when cached data is unavailable
+- **Deployment:** Docker and GitHub Actions for CI/CD; backend deployed to Google Cloud Run in `asia-east1`, with the frontend deployed on Vercel
 
----
+## Engineering highlights
 
-## 📁 Project Structure
+### Cache-aside movie search
 
-```
-filmfolio/
-├── backend/               # Express.js API server
-│   ├── index.js          # Application entry point
-│   ├── routes/           # API route handlers
-│   │   ├── auth.js       # Authentication endpoints
-│   │   ├── movies.js     # Movie data & TMDB integration
-│   │   └── watchlists.js # Watchlist CRUD operations
-│   ├── models/           # Mongoose schemas
-│   ├── middleware/       # Authentication & validation
-│   └── Dockerfile        # Container configuration
-│
-└── frontend/             # React SPA
-    ├── src/
-    │   ├── pages/        # Route components
-    │   ├── components/   # Reusable UI components
-    │   └── styles/       # Global styles & CSS modules
-    └── vite.config.js    # Vite configuration
-```
+Movie search results are checked in Redis before the application calls TMDB. Successful responses are cached for one hour, reducing repeated external requests. If Redis is unavailable, the backend continues by requesting the data directly from TMDB.
 
----
+### Search and interface performance
 
-## 🚀 Getting Started
+The frontend debounces search input so it does not issue a request for every keystroke. Optimistic updates make watchlist interactions feel immediate while the backend processes the request.
+
+### Authentication and security
+
+- Stateless JWT authentication
+- Password hashing with bcryptjs
+- Request validation with express-validator
+- CORS protection
+- Environment variables for secrets and deployment configuration
+
+### Cloud delivery
+
+The services are containerized with Docker. GitHub Actions builds images tagged with the commit SHA and deploys the backend to Cloud Run, giving the project a repeatable path from code change to production deployment.
+
+## Repository structure
+
+This repository connects the application’s two main services as Git submodules:
+
+- [`frontend/`](https://github.com/mendresvon/filmfolio-frontend) — React single-page application
+- [`backend/`](https://github.com/mendresvon/filmfolio-backend) — Express REST API
+- `.gitmodules` — submodule configuration
+
+## Getting started
 
 ### Prerequisites
-- Node.js (v16 or higher)
-- MongoDB instance (local or cloud)
-- Redis server (optional - graceful fallback enabled)
-- TMDB API key ([Get one here](https://www.themoviedb.org/settings/api))
 
-### Installation
+- Node.js 16 or higher
+- A MongoDB instance, local or hosted
+- A Redis instance (optional; the backend falls back to direct TMDB requests)
+- A [TMDB API key](https://www.themoviedb.org/settings/api)
 
-1. **Clone the repository**
+### Clone the project
+
 ```bash
-git clone https://github.com/yourusername/filmfolio.git
-cd filmfolio
+git clone --recurse-submodules https://github.com/mendresvon/FilmFolio.git
+cd FilmFolio
 ```
 
-2. **Backend Setup**
+### Run the backend
+
 ```bash
 cd backend
 npm install
+```
 
-# Create .env file with required variables
-cat > .env << EOF
+Create a `.env` file:
+
+```env
 PORT=3001
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret_key
 TMDB_API_KEY=your_tmdb_api_key
-REDIS_URL=your_redis_url (optional)
-EOF
+REDIS_URL=your_redis_url
+```
 
+Then start the development server:
+
+```bash
 npm run dev
 ```
 
-3. **Frontend Setup**
+### Run the frontend
+
+In a second terminal:
+
 ```bash
-cd ../frontend
+cd frontend
 npm install
 npm run dev
 ```
 
-The application will be available at:
+The development servers run at:
+
 - Frontend: `http://localhost:5173`
 - Backend API: `http://localhost:3001`
 
----
+## Roadmap
 
-## 🐳 Docker Deployment
+- User reviews and ratings
+- Personalized movie recommendations
+- Social sharing for watchlists
+- Progressive Web App support
 
-Build and run the backend with Docker:
-
-```bash
-cd backend
-docker build -t filmfolio-backend .
-docker run -p 3001:3001 --env-file .env filmfolio-backend
-```
-
----
-
-## 🔑 API Endpoints
-
-### Authentication
-- `POST /api/auth/register` - Create new user account
-- `POST /api/auth/login` - User login & JWT generation
-
-### Movies
-- `GET /api/movies/search?query={term}` - Search movies via TMDB
-- `GET /api/movies/:id` - Get detailed movie information
-
-### Watchlists
-- `GET /api/watchlists` - Get user's watchlists
-- `POST /api/watchlists` - Create new watchlist
-- `PUT /api/watchlists/:id` - Update watchlist
-- `DELETE /api/watchlists/:id` - Delete watchlist
-
----
-
-## 🎯 Key Implementation Details
-
-### Redis Caching Strategy
-The application uses Redis for caching:
-- Movie data is cached to reduce TMDB API calls
-- Cache invalidation after relevant changes
-- Redis fallback: If Redis is unavailable, the app makes direct API calls
-
-### Security Features
-- JWT-based stateless authentication
-- Password hashing with bcrypt (10 salt rounds)
-- Input validation using express-validator
-- CORS configuration for cross-origin protection
-- Environment variable isolation
-
-### Performance Optimizations
-- Redis caching layer reduces API latency by ~80%
-- React code-splitting with lazy loading
-- Optimized MongoDB queries with indexing
-- Vite's fast HMR for development
-
----
-
-## 👨‍💻 Author
-
-**Von Mendres 「馬盛中」**
-
-Built as a demonstration of full-stack development capabilities, cloud deployment expertise, and modern web application architecture.
-
----
-
-## 📄 License
+## License
 
 This project is licensed under the ISC License.
 
----
+## Built by
 
-## 🙏 Acknowledgments
-
-- Movie data provided by [The Movie Database (TMDB)](https://www.themoviedb.org/)
-- Icons from [React Icons](https://react-icons.github.io/react-icons/)
-
----
-
-## 🔮 Future Enhancements
-
-- [ ] User reviews and ratings
-- [ ] Social sharing features
-- [ ] Advanced filtering and sorting
-- [ ] Movie recommendations using ML
-- [ ] Progressive Web App (PWA) support
-- [ ] Email notifications for new releases
+[Von Breznev A. Mendres](https://github.com/mendresvon)
