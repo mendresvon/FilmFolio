@@ -23,7 +23,7 @@ The app gave me a reason to design a complete product around a real relationship
 
 FilmFolio is organized as a React frontend and an Express backend connected through a REST API.
 
-- **Frontend:** React 19.1 with Vite, React Router, Axios, Framer Motion, and CSS Modules
+- **Frontend:** React with Vite, React Router, Axios, Framer Motion, and Tailwind CSS
 - **Backend:** Node.js with Express 5.1, Mongoose, JWT, bcryptjs, and express-validator
 - **Data:** MongoDB Atlas for application data; TMDB for movie metadata
 - **Caching:** Redis with a cache-aside strategy and a one-hour TTL; requests fall back to TMDB when cached data is unavailable
@@ -63,7 +63,7 @@ This repository connects the application’s two main services as Git submodules
 
 ### Prerequisites
 
-- Node.js 16 or higher
+- Node.js 24 LTS. The frontend and backend `.nvmrc` files specify the tested version.
 - A MongoDB instance, local or hosted
 - A Redis instance (optional; the backend falls back to direct TMDB requests)
 - A [TMDB API key](https://www.themoviedb.org/settings/api)
@@ -79,7 +79,7 @@ cd FilmFolio
 
 ```bash
 cd backend
-npm install
+npm ci
 ```
 
 Create a `.env` file:
@@ -104,7 +104,7 @@ In a second terminal:
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -112,6 +112,10 @@ The development servers run at:
 
 - Frontend: `http://localhost:5173`
 - Backend API: `http://localhost:3001`
+
+Vite forwards `/api` requests to the local backend. Set `VITE_API_URL` in `frontend/.env.local` to use a different API. Include `/api` at the end of the URL.
+
+The [public app](https://filmfolio-mu.vercel.app/) uses the production API. For Vercel preview builds, use a separate staging API.
 
 ## Roadmap
 
