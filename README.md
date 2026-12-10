@@ -37,7 +37,7 @@ Movie search results are checked in Redis before the application calls TMDB. Suc
 
 ### Search and interface performance
 
-The frontend debounces search input so it does not issue a request for every keystroke. Optimistic updates make watchlist interactions feel immediate while the backend processes the request.
+The frontend debounces search input so it does not issue a request for every keystroke. A Playwright benchmark found that the 500 ms debounce cuts search requests by 81% for slow typists and 85.8% overall ([method and results](benchmarks/debounce/REPORT.md)). Optimistic updates make watchlist interactions feel immediate while the backend processes the request.
 
 ### Authentication and security
 

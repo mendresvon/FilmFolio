@@ -1,0 +1,273 @@
+{
+  "condition": "A",
+  "profile": "fast",
+  "meanDelayTargetMs": 80,
+  "seed": 1,
+  "totalRequests": 28,
+  "totalKeystrokes": 297,
+  "abortedRequests": 1,
+  "queriesWithFinalResultRequest": 25,
+  "measuredInterKeyMs": {
+    "mean": 104,
+    "p50": 87,
+    "p90": 154,
+    "max": 632,
+    "over500ms": 2,
+    "n": 272
+  },
+  "perQuery": [
+    {
+      "idx": 0,
+      "query": "up",
+      "finalValue": "up",
+      "keystrokes": 2,
+      "requests": 1,
+      "requestedTerms": [
+        "up"
+      ]
+    },
+    {
+      "idx": 1,
+      "query": "her",
+      "finalValue": "her",
+      "keystrokes": 3,
+      "requests": 1,
+      "requestedTerms": [
+        "her"
+      ]
+    },
+    {
+      "idx": 2,
+      "query": "jaws",
+      "finalValue": "jaws",
+      "keystrokes": 4,
+      "requests": 1,
+      "requestedTerms": [
+        "jaws"
+      ]
+    },
+    {
+      "idx": 3,
+      "query": "alien",
+      "finalValue": "alien",
+      "keystrokes": 5,
+      "requests": 1,
+      "requestedTerms": [
+        "alien"
+      ]
+    },
+    {
+      "idx": 4,
+      "query": "dune",
+      "finalValue": "dune",
+      "keystrokes": 4,
+      "requests": 1,
+      "requestedTerms": [
+        "dune"
+      ]
+    },
+    {
+      "idx": 5,
+      "query": "parasite",
+      "finalValue": "parasite",
+      "keystrokes": 8,
+      "requests": 1,
+      "requestedTerms": [
+        "parasite"
+      ]
+    },
+    {
+      "idx": 6,
+      "query": "inception",
+      "finalValue": "inception",
+      "keystrokes": 9,
+      "requests": 1,
+      "requestedTerms": [
+        "inception"
+      ]
+    },
+    {
+      "idx": 7,
+      "query": "interstellar",
+      "finalValue": "interstellar",
+      "keystrokes": 12,
+      "requests": 1,
+      "requestedTerms": [
+        "interstellar"
+      ]
+    },
+    {
+      "idx": 8,
+      "query": "the matrix",
+      "finalValue": "the matrix",
+      "keystrokes": 10,
+      "requests": 1,
+      "requestedTerms": [
+        "the matrix"
+      ]
+    },
+    {
+      "idx": 9,
+      "query": "spirited away",
+      "finalValue": "spirited away",
+      "keystrokes": 13,
+      "requests": 1,
+      "requestedTerms": [
+        "spirited away"
+      ]
+    },
+    {
+      "idx": 10,
+      "query": "the dark knight",
+      "finalValue": "the dark knight",
+      "keystrokes": 15,
+      "requests": 1,
+      "requestedTerms": [
+        "the dark knight"
+      ]
+    },
+    {
+      "idx": 11,
+      "query": "pulp fiction",
+      "finalValue": "pulp fiction",
+      "keystrokes": 12,
+      "requests": 1,
+      "requestedTerms": [
+        "pulp fiction"
+      ]
+    },
+    {
+      "idx": 12,
+      "query": "la la land",
+      "finalValue": "la la land",
+      "keystrokes": 10,
+      "requests": 1,
+      "requestedTerms": [
+        "la la land"
+      ]
+    },
+    {
+      "idx": 13,
+      "query": "the godfather",
+      "finalValue": "the godfather",
+      "keystrokes": 13,
+      "requests": 1,
+      "requestedTerms": [
+        "the godfather"
+      ]
+    },
+    {
+      "idx": 14,
+      "query": "whiplash",
+      "finalValue": "whiplash",
+      "keystrokes": 8,
+      "requests": 1,
+      "requestedTerms": [
+        "whiplash"
+      ]
+    },
+    {
+      "idx": 15,
+      "query": "toy story",
+      "finalValue": "toy story",
+      "keystrokes": 9,
+      "requests": 2,
+      "requestedTerms": [
+        "toy",
+        "toy story"
+      ]
+    },
+    {
+      "idx": 16,
+      "query": "the lord of the rings",
+      "finalValue": "the lord of the rings",
+      "keystrokes": 21,
+      "requests": 1,
+      "requestedTerms": [
+        "the lord of the rings"
+      ]
+    },
+    {
+      "idx": 17,
+      "query": "everything everywhere all at once",
+      "finalValue": "everything everywhere all at once",
+      "keystrokes": 33,
+      "requests": 1,
+      "requestedTerms": [
+        "everything everywhere all at once"
+      ]
+    },
+    {
+      "idx": 18,
+      "query": "intersr⌫tellar",
+      "finalValue": "interstellar",
+      "keystrokes": 14,
+      "requests": 1,
+      "requestedTerms": [
+        "interstellar"
+      ]
+    },
+    {
+      "idx": 19,
+      "query": "the shawshenk⌫⌫ank redemption",
+      "finalValue": "the shawsheank redemption",
+      "keystrokes": 29,
+      "requests": 1,
+      "requestedTerms": [
+        "the shawsheank redemption"
+      ]
+    },
+    {
+      "idx": 20,
+      "query": "goodfelas⌫⌫las",
+      "finalValue": "goodfellas",
+      "keystrokes": 14,
+      "requests": 1,
+      "requestedTerms": [
+        "goodfellas"
+      ]
+    },
+    {
+      "idx": 21,
+      "query": "your name",
+      "finalValue": "your name",
+      "keystrokes": 9,
+      "requests": 1,
+      "requestedTerms": [
+        "your name"
+      ]
+    },
+    {
+      "idx": 22,
+      "query": "blade runner 2049",
+      "finalValue": "blade runner 2049",
+      "keystrokes": 17,
+      "requests": 1,
+      "requestedTerms": [
+        "blade runner 2049"
+      ]
+    },
+    {
+      "idx": 23,
+      "query": "mad max fury road",
+      "finalValue": "mad max fury road",
+      "keystrokes": 17,
+      "requests": 3,
+      "requestedTerms": [
+        "mad",
+        "mad max",
+        "mad max fury road"
+      ]
+    },
+    {
+      "idx": 24,
+      "query": "amelie",
+      "finalValue": "amelie",
+      "keystrokes": 6,
+      "requests": 1,
+      "requestedTerms": [
+        "amelie"
+      ]
+    }
+  ]
+}

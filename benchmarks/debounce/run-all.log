@@ -1,0 +1,19 @@
+A fast seed1: requests=28 keystrokes=297 aborted=1 finalOK=25/25 gaps={"mean":104,"p50":87,"p90":154,"max":632,"over500ms":2,"n":272}
+B fast seed1: requests=269 keystrokes=297 aborted=208 finalOK=25/25 gaps={"mean":116,"p50":94,"p90":172,"max":842,"over500ms":4,"n":272}
+B medium seed1: requests=272 keystrokes=297 aborted=119 finalOK=25/25 gaps={"mean":194,"p50":160,"p90":286,"max":918,"over500ms":10,"n":272}
+A medium seed1: requests=36 keystrokes=297 aborted=5 finalOK=25/25 gaps={"mean":196,"p50":160,"p90":290,"max":1179,"over500ms":13,"n":272}
+A slow seed1: requests=48 keystrokes=297 aborted=14 finalOK=25/25 gaps={"mean":274,"p50":246,"p90":416,"max":934,"over500ms":14,"n":272}
+B slow seed1: requests=272 keystrokes=297 aborted=20 finalOK=25/25 gaps={"mean":280,"p50":251,"p90":413,"max":925,"over500ms":14,"n":272}
+B fast seed2: requests=271 keystrokes=297 aborted=204 finalOK=25/25 gaps={"mean":122,"p50":100,"p90":176,"max":952,"over500ms":3,"n":272}
+A fast seed2: requests=30 keystrokes=297 aborted=3 finalOK=25/25 gaps={"mean":125,"p50":108,"p90":175,"max":788,"over500ms":5,"n":272}
+B medium seed2: requests=272 keystrokes=297 aborted=118 finalOK=25/25 gaps={"mean":199,"p50":164,"p90":333,"max":896,"over500ms":10,"n":272}
+A medium seed2: requests=36 keystrokes=297 aborted=7 finalOK=25/25 gaps={"mean":206,"p50":179,"p90":343,"max":797,"over500ms":9,"n":272}
+B slow seed2: requests=272 keystrokes=297 aborted=25 finalOK=25/25 gaps={"mean":284,"p50":260,"p90":448,"max":838,"over500ms":16,"n":272}
+A slow seed2: requests=55 keystrokes=297 aborted=18 finalOK=25/25 gaps={"mean":290,"p50":265,"p90":448,"max":774,"over500ms":19,"n":272}
+B fast seed3: requests=271 keystrokes=297 aborted=212 finalOK=25/25 gaps={"mean":109,"p50":89,"p90":155,"max":715,"over500ms":6,"n":272}
+A fast seed3: requests=32 keystrokes=297 aborted=2 finalOK=25/25 gaps={"mean":112,"p50":88,"p90":169,"max":844,"over500ms":7,"n":272}
+B medium seed3: requests=271 keystrokes=297 aborted=106 finalOK=25/25 gaps={"mean":176,"p50":157,"p90":266,"max":779,"over500ms":4,"n":272}
+A medium seed3: requests=31 keystrokes=297 aborted=3 finalOK=25/25 gaps={"mean":179,"p50":161,"p90":275,"max":777,"over500ms":4,"n":272}
+B slow seed3: requests=272 keystrokes=297 aborted=20 finalOK=25/25 gaps={"mean":288,"p50":255,"p90":434,"max":1079,"over500ms":18,"n":272}
+A slow seed3: requests=51 keystrokes=297 aborted=11 finalOK=25/25 gaps={"mean":290,"p50":258,"p90":436,"max":983,"over500ms":17,"n":272}
+ALL_DONE

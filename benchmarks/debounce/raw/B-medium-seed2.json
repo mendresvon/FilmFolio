@@ -1,0 +1,517 @@
+{
+  "condition": "B",
+  "profile": "medium",
+  "meanDelayTargetMs": 150,
+  "seed": 2,
+  "totalRequests": 272,
+  "totalKeystrokes": 297,
+  "abortedRequests": 118,
+  "queriesWithFinalResultRequest": 25,
+  "measuredInterKeyMs": {
+    "mean": 199,
+    "p50": 164,
+    "p90": 333,
+    "max": 896,
+    "over500ms": 10,
+    "n": 272
+  },
+  "perQuery": [
+    {
+      "idx": 0,
+      "query": "up",
+      "finalValue": "up",
+      "keystrokes": 2,
+      "requests": 2,
+      "requestedTerms": [
+        "u",
+        "up"
+      ]
+    },
+    {
+      "idx": 1,
+      "query": "her",
+      "finalValue": "her",
+      "keystrokes": 3,
+      "requests": 3,
+      "requestedTerms": [
+        "h",
+        "he",
+        "her"
+      ]
+    },
+    {
+      "idx": 2,
+      "query": "jaws",
+      "finalValue": "jaws",
+      "keystrokes": 4,
+      "requests": 4,
+      "requestedTerms": [
+        "j",
+        "ja",
+        "jaw",
+        "jaws"
+      ]
+    },
+    {
+      "idx": 3,
+      "query": "alien",
+      "finalValue": "alien",
+      "keystrokes": 5,
+      "requests": 5,
+      "requestedTerms": [
+        "a",
+        "al",
+        "ali",
+        "alie",
+        "alien"
+      ]
+    },
+    {
+      "idx": 4,
+      "query": "dune",
+      "finalValue": "dune",
+      "keystrokes": 4,
+      "requests": 4,
+      "requestedTerms": [
+        "d",
+        "du",
+        "dun",
+        "dune"
+      ]
+    },
+    {
+      "idx": 5,
+      "query": "parasite",
+      "finalValue": "parasite",
+      "keystrokes": 8,
+      "requests": 8,
+      "requestedTerms": [
+        "p",
+        "pa",
+        "par",
+        "para",
+        "paras",
+        "parasi",
+        "parasit",
+        "parasite"
+      ]
+    },
+    {
+      "idx": 6,
+      "query": "inception",
+      "finalValue": "inception",
+      "keystrokes": 9,
+      "requests": 9,
+      "requestedTerms": [
+        "i",
+        "in",
+        "inc",
+        "ince",
+        "incep",
+        "incept",
+        "incepti",
+        "inceptio",
+        "inception"
+      ]
+    },
+    {
+      "idx": 7,
+      "query": "interstellar",
+      "finalValue": "interstellar",
+      "keystrokes": 12,
+      "requests": 12,
+      "requestedTerms": [
+        "i",
+        "in",
+        "int",
+        "inte",
+        "inter",
+        "inters",
+        "interst",
+        "interste",
+        "interstel",
+        "interstell",
+        "interstella",
+        "interstellar"
+      ]
+    },
+    {
+      "idx": 8,
+      "query": "the matrix",
+      "finalValue": "the matrix",
+      "keystrokes": 10,
+      "requests": 9,
+      "requestedTerms": [
+        "t",
+        "th",
+        "the",
+        "the m",
+        "the ma",
+        "the mat",
+        "the matr",
+        "the matri",
+        "the matrix"
+      ]
+    },
+    {
+      "idx": 9,
+      "query": "spirited away",
+      "finalValue": "spirited away",
+      "keystrokes": 13,
+      "requests": 12,
+      "requestedTerms": [
+        "s",
+        "sp",
+        "spi",
+        "spir",
+        "spiri",
+        "spirit",
+        "spirite",
+        "spirited",
+        "spirited a",
+        "spirited aw",
+        "spirited awa",
+        "spirited away"
+      ]
+    },
+    {
+      "idx": 10,
+      "query": "the dark knight",
+      "finalValue": "the dark knight",
+      "keystrokes": 15,
+      "requests": 13,
+      "requestedTerms": [
+        "t",
+        "th",
+        "the",
+        "the d",
+        "the da",
+        "the dar",
+        "the dark",
+        "the dark k",
+        "the dark kn",
+        "the dark kni",
+        "the dark knig",
+        "the dark knigh",
+        "the dark knight"
+      ]
+    },
+    {
+      "idx": 11,
+      "query": "pulp fiction",
+      "finalValue": "pulp fiction",
+      "keystrokes": 12,
+      "requests": 11,
+      "requestedTerms": [
+        "p",
+        "pu",
+        "pul",
+        "pulp",
+        "pulp f",
+        "pulp fi",
+        "pulp fic",
+        "pulp fict",
+        "pulp ficti",
+        "pulp fictio",
+        "pulp fiction"
+      ]
+    },
+    {
+      "idx": 12,
+      "query": "la la land",
+      "finalValue": "la la land",
+      "keystrokes": 10,
+      "requests": 8,
+      "requestedTerms": [
+        "l",
+        "la",
+        "la l",
+        "la la",
+        "la la l",
+        "la la la",
+        "la la lan",
+        "la la land"
+      ]
+    },
+    {
+      "idx": 13,
+      "query": "the godfather",
+      "finalValue": "the godfather",
+      "keystrokes": 13,
+      "requests": 12,
+      "requestedTerms": [
+        "t",
+        "th",
+        "the",
+        "the g",
+        "the go",
+        "the god",
+        "the godf",
+        "the godfa",
+        "the godfat",
+        "the godfath",
+        "the godfathe",
+        "the godfather"
+      ]
+    },
+    {
+      "idx": 14,
+      "query": "whiplash",
+      "finalValue": "whiplash",
+      "keystrokes": 8,
+      "requests": 8,
+      "requestedTerms": [
+        "w",
+        "wh",
+        "whi",
+        "whip",
+        "whipl",
+        "whipla",
+        "whiplas",
+        "whiplash"
+      ]
+    },
+    {
+      "idx": 15,
+      "query": "toy story",
+      "finalValue": "toy story",
+      "keystrokes": 9,
+      "requests": 8,
+      "requestedTerms": [
+        "t",
+        "to",
+        "toy",
+        "toy s",
+        "toy st",
+        "toy sto",
+        "toy stor",
+        "toy story"
+      ]
+    },
+    {
+      "idx": 16,
+      "query": "the lord of the rings",
+      "finalValue": "the lord of the rings",
+      "keystrokes": 21,
+      "requests": 17,
+      "requestedTerms": [
+        "t",
+        "th",
+        "the",
+        "the l",
+        "the lo",
+        "the lor",
+        "the lord",
+        "the lord o",
+        "the lord of",
+        "the lord of t",
+        "the lord of th",
+        "the lord of the",
+        "the lord of the r",
+        "the lord of the ri",
+        "the lord of the rin",
+        "the lord of the ring",
+        "the lord of the rings"
+      ]
+    },
+    {
+      "idx": 17,
+      "query": "everything everywhere all at once",
+      "finalValue": "everything everywhere all at once",
+      "keystrokes": 33,
+      "requests": 29,
+      "requestedTerms": [
+        "e",
+        "ev",
+        "eve",
+        "ever",
+        "every",
+        "everyt",
+        "everyth",
+        "everythi",
+        "everythin",
+        "everything",
+        "everything e",
+        "everything ev",
+        "everything eve",
+        "everything ever",
+        "everything every",
+        "everything everyw",
+        "everything everywh",
+        "everything everywhe",
+        "everything everywher",
+        "everything everywhere",
+        "everything everywhere a",
+        "everything everywhere al",
+        "everything everywhere all",
+        "everything everywhere all a",
+        "everything everywhere all at",
+        "everything everywhere all at o",
+        "everything everywhere all at on",
+        "everything everywhere all at onc",
+        "everything everywhere all at once"
+      ]
+    },
+    {
+      "idx": 18,
+      "query": "intersr⌫tellar",
+      "finalValue": "interstellar",
+      "keystrokes": 14,
+      "requests": 14,
+      "requestedTerms": [
+        "i",
+        "in",
+        "int",
+        "inte",
+        "inter",
+        "inters",
+        "intersr",
+        "inters",
+        "interst",
+        "interste",
+        "interstel",
+        "interstell",
+        "interstella",
+        "interstellar"
+      ]
+    },
+    {
+      "idx": 19,
+      "query": "the shawshenk⌫⌫ank redemption",
+      "finalValue": "the shawsheank redemption",
+      "keystrokes": 29,
+      "requests": 27,
+      "requestedTerms": [
+        "t",
+        "th",
+        "the",
+        "the s",
+        "the sh",
+        "the sha",
+        "the shaw",
+        "the shaws",
+        "the shawsh",
+        "the shawshe",
+        "the shawshen",
+        "the shawshenk",
+        "the shawshen",
+        "the shawshe",
+        "the shawshea",
+        "the shawshean",
+        "the shawsheank",
+        "the shawsheank r",
+        "the shawsheank re",
+        "the shawsheank red",
+        "the shawsheank rede",
+        "the shawsheank redem",
+        "the shawsheank redemp",
+        "the shawsheank redempt",
+        "the shawsheank redempti",
+        "the shawsheank redemptio",
+        "the shawsheank redemption"
+      ]
+    },
+    {
+      "idx": 20,
+      "query": "goodfelas⌫⌫las",
+      "finalValue": "goodfellas",
+      "keystrokes": 14,
+      "requests": 14,
+      "requestedTerms": [
+        "g",
+        "go",
+        "goo",
+        "good",
+        "goodf",
+        "goodfe",
+        "goodfel",
+        "goodfela",
+        "goodfelas",
+        "goodfela",
+        "goodfel",
+        "goodfell",
+        "goodfella",
+        "goodfellas"
+      ]
+    },
+    {
+      "idx": 21,
+      "query": "your name",
+      "finalValue": "your name",
+      "keystrokes": 9,
+      "requests": 8,
+      "requestedTerms": [
+        "y",
+        "yo",
+        "you",
+        "your",
+        "your n",
+        "your na",
+        "your nam",
+        "your name"
+      ]
+    },
+    {
+      "idx": 22,
+      "query": "blade runner 2049",
+      "finalValue": "blade runner 2049",
+      "keystrokes": 17,
+      "requests": 15,
+      "requestedTerms": [
+        "b",
+        "bl",
+        "bla",
+        "blad",
+        "blade",
+        "blade r",
+        "blade ru",
+        "blade run",
+        "blade runn",
+        "blade runne",
+        "blade runner",
+        "blade runner 2",
+        "blade runner 20",
+        "blade runner 204",
+        "blade runner 2049"
+      ]
+    },
+    {
+      "idx": 23,
+      "query": "mad max fury road",
+      "finalValue": "mad max fury road",
+      "keystrokes": 17,
+      "requests": 14,
+      "requestedTerms": [
+        "m",
+        "ma",
+        "mad",
+        "mad m",
+        "mad ma",
+        "mad max",
+        "mad max f",
+        "mad max fu",
+        "mad max fur",
+        "mad max fury",
+        "mad max fury r",
+        "mad max fury ro",
+        "mad max fury roa",
+        "mad max fury road"
+      ]
+    },
+    {
+      "idx": 24,
+      "query": "amelie",
+      "finalValue": "amelie",
+      "keystrokes": 6,
+      "requests": 6,
+      "requestedTerms": [
+        "a",
+        "am",
+        "ame",
+        "amel",
+        "ameli",
+        "amelie"
+      ]
+    }
+  ]
+}

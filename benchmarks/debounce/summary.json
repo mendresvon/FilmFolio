@@ -1,0 +1,200 @@
+{
+  "debounceDelayMs": 500,
+  "runs": 18,
+  "overall": {
+    "requestsA": 347,
+    "requestsB": 2442,
+    "reductionPct": 85.8
+  },
+  "conservativeReductionPct": 81.1,
+  "byProfile": [
+    {
+      "profile": "fast",
+      "targetMeanMs": 80,
+      "seeds": 3,
+      "measuredMeanGapMs": 115,
+      "requestsA": 90,
+      "requestsB": 811,
+      "reductionPct": 88.9,
+      "perSeedReductionPct": [
+        89.6,
+        88.9,
+        88.2
+      ],
+      "minSeedReductionPct": 88.2,
+      "requestsPerQueryA": 1.2,
+      "requestsPerQueryB": 10.81
+    },
+    {
+      "profile": "medium",
+      "targetMeanMs": 150,
+      "seeds": 3,
+      "measuredMeanGapMs": 192,
+      "requestsA": 103,
+      "requestsB": 815,
+      "reductionPct": 87.4,
+      "perSeedReductionPct": [
+        86.8,
+        86.8,
+        88.6
+      ],
+      "minSeedReductionPct": 86.8,
+      "requestsPerQueryA": 1.37,
+      "requestsPerQueryB": 10.87
+    },
+    {
+      "profile": "slow",
+      "targetMeanMs": 250,
+      "seeds": 3,
+      "measuredMeanGapMs": 284,
+      "requestsA": 154,
+      "requestsB": 816,
+      "reductionPct": 81.1,
+      "perSeedReductionPct": [
+        82.4,
+        79.8,
+        81.3
+      ],
+      "minSeedReductionPct": 79.8,
+      "requestsPerQueryA": 2.05,
+      "requestsPerQueryB": 10.88
+    }
+  ],
+  "rows": [
+    {
+      "profile": "fast",
+      "targetMeanMs": 80,
+      "seed": 1,
+      "measuredMeanGapA": 104,
+      "measuredMeanGapB": 116,
+      "keystrokes": 297,
+      "requestsA": 28,
+      "requestsB": 269,
+      "abortedA": 1,
+      "abortedB": 208,
+      "finalResultOK_A": 25,
+      "finalResultOK_B": 25,
+      "reductionPct": 89.6
+    },
+    {
+      "profile": "fast",
+      "targetMeanMs": 80,
+      "seed": 2,
+      "measuredMeanGapA": 125,
+      "measuredMeanGapB": 122,
+      "keystrokes": 297,
+      "requestsA": 30,
+      "requestsB": 271,
+      "abortedA": 3,
+      "abortedB": 204,
+      "finalResultOK_A": 25,
+      "finalResultOK_B": 25,
+      "reductionPct": 88.9
+    },
+    {
+      "profile": "fast",
+      "targetMeanMs": 80,
+      "seed": 3,
+      "measuredMeanGapA": 112,
+      "measuredMeanGapB": 109,
+      "keystrokes": 297,
+      "requestsA": 32,
+      "requestsB": 271,
+      "abortedA": 2,
+      "abortedB": 212,
+      "finalResultOK_A": 25,
+      "finalResultOK_B": 25,
+      "reductionPct": 88.2
+    },
+    {
+      "profile": "medium",
+      "targetMeanMs": 150,
+      "seed": 1,
+      "measuredMeanGapA": 196,
+      "measuredMeanGapB": 194,
+      "keystrokes": 297,
+      "requestsA": 36,
+      "requestsB": 272,
+      "abortedA": 5,
+      "abortedB": 119,
+      "finalResultOK_A": 25,
+      "finalResultOK_B": 25,
+      "reductionPct": 86.8
+    },
+    {
+      "profile": "medium",
+      "targetMeanMs": 150,
+      "seed": 2,
+      "measuredMeanGapA": 206,
+      "measuredMeanGapB": 199,
+      "keystrokes": 297,
+      "requestsA": 36,
+      "requestsB": 272,
+      "abortedA": 7,
+      "abortedB": 118,
+      "finalResultOK_A": 25,
+      "finalResultOK_B": 25,
+      "reductionPct": 86.8
+    },
+    {
+      "profile": "medium",
+      "targetMeanMs": 150,
+      "seed": 3,
+      "measuredMeanGapA": 179,
+      "measuredMeanGapB": 176,
+      "keystrokes": 297,
+      "requestsA": 31,
+      "requestsB": 271,
+      "abortedA": 3,
+      "abortedB": 106,
+      "finalResultOK_A": 25,
+      "finalResultOK_B": 25,
+      "reductionPct": 88.6
+    },
+    {
+      "profile": "slow",
+      "targetMeanMs": 250,
+      "seed": 1,
+      "measuredMeanGapA": 274,
+      "measuredMeanGapB": 280,
+      "keystrokes": 297,
+      "requestsA": 48,
+      "requestsB": 272,
+      "abortedA": 14,
+      "abortedB": 20,
+      "finalResultOK_A": 25,
+      "finalResultOK_B": 25,
+      "reductionPct": 82.4
+    },
+    {
+      "profile": "slow",
+      "targetMeanMs": 250,
+      "seed": 2,
+      "measuredMeanGapA": 290,
+      "measuredMeanGapB": 284,
+      "keystrokes": 297,
+      "requestsA": 55,
+      "requestsB": 272,
+      "abortedA": 18,
+      "abortedB": 25,
+      "finalResultOK_A": 25,
+      "finalResultOK_B": 25,
+      "reductionPct": 79.8
+    },
+    {
+      "profile": "slow",
+      "targetMeanMs": 250,
+      "seed": 3,
+      "measuredMeanGapA": 290,
+      "measuredMeanGapB": 288,
+      "keystrokes": 297,
+      "requestsA": 51,
+      "requestsB": 272,
+      "abortedA": 11,
+      "abortedB": 20,
+      "finalResultOK_A": 25,
+      "finalResultOK_B": 25,
+      "reductionPct": 81.3
+    }
+  ]
+}
