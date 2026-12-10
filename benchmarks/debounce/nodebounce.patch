@@ -1,0 +1,22 @@
+diff --git a/src/pages/WatchlistDetailPage.jsx b/src/pages/WatchlistDetailPage.jsx
+index ff4adb1..b09a0e2 100644
+--- a/src/pages/WatchlistDetailPage.jsx
++++ b/src/pages/WatchlistDetailPage.jsx
+@@ -20,7 +20,7 @@ import {
+   FiPlusCircle,
+   FiSearch,
+ } from "react-icons/fi";
+-import { useDebounce } from "../hooks/useDebounce";
++// BENCH PATCH: useDebounce import removed
+ import Input from "../components/common/Input";
+ 
+ const WatchlistDetailPage = () => {
+@@ -41,7 +41,7 @@ const WatchlistDetailPage = () => {
+   const [feedback, setFeedback] = useState(null);
+ 
+   const searchTerm = searchQuery.trim();
+-  const debouncedSearchQuery = useDebounce(searchTerm, 500);
++  const debouncedSearchQuery = searchTerm; // BENCH PATCH: debounce removed
+ 
+   useEffect(() => {
+     if (!feedback) return undefined;
