@@ -68,8 +68,8 @@ function keyDelay() {
   const mu = Math.log(meanDelay) - (SIGMA * SIGMA) / 2;
   return Math.max(25, Math.exp(mu + SIGMA * gauss()));
 }
-// Hesitations: after a space, 20% chance of an extra 200–700 ms pause (word recall);
-// before a correcting Backspace, a 250–600 ms "notice the typo" pause.
+// Hesitations: after a space, 20% chance of an extra 200 to 700 ms pause (word recall);
+// before a correcting Backspace, a 250 to 600 ms "notice the typo" pause.
 const wordPause = () => (rand() < 0.2 ? 200 + rand() * 500 : 0);
 const typoPause = () => 250 + rand() * 350;
 
