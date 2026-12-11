@@ -1,133 +1,92 @@
 # FilmFolio
 
-> A movie manager built for staying connected across distance.
+A movie watchlist app with TMDB search, built so my sister and I stop losing track of what we want to watch together.
 
-When I left the Philippines to study in Taiwan, my little sister was three years old. She is turning eight this year. I do not get to go home often, but whenever I return, watching movies is one of our favorite things to do together.
+[Live](https://filmfolio-mu.vercel.app/) · [Demo](https://youtu.be/T5hhrOQvQP8) · [Portfolio](https://von-mendres-portfolio.vercel.app/#work)
 
-I built FilmFolio for her—a place where we can discover movies, save the ones we want to watch, and keep track of the films we have shared.
+![FilmFolio landing page with its login card over a wall of movie posters](docs/screenshot.jpg)
 
-## What it does
+## Context
 
-- **Discover movies** through search powered by [The Movie Database (TMDB)](https://www.themoviedb.org/).
-- **Create and manage watchlists** for movies we want to watch together.
-- **Keep the experience responsive** with debounced search, optimistic updates, and a mobile-friendly interface.
-- **Protect user accounts** with JWT authentication, bcrypt password hashing, request validation, and environment-based configuration.
+My baby sister was 3 when I moved to Taiwan in November 2022, and watching movies together has been one of our favorite things since she was little. She always says, "Kuya Von, let's watch this when you come back" (Kuya means older brother). Those titles used to go into a notepad. FilmFolio replaces it: search TMDB, save a movie to a named list, and see the poster instead of a line of text.
 
-## Why I built it
+The app is deliberately small: accounts, watchlists and search. It also gave me a real project to practice full-stack architecture, caching and cloud deployment end to end, so most of the engineering went into the API, the cache and the deploy pipeline.
 
-FilmFolio started as a personal problem rather than a technical exercise: distance makes it easy to lose track of the small things you share with someone.
+## How it works
 
-The app gave me a reason to design a complete product around a real relationship. The engineering came afterward—building a reliable API, adding caching, containerizing the services, and deploying the system to the cloud.
+```mermaid
+flowchart LR
+    UI["React SPA<br/>(Vercel)"] -->|"JWT, REST"| API["Express API<br/>(Cloud Run, asia-east1)"]
+    API --> DB[("MongoDB Atlas<br/>users, watchlists")]
+    API -->|"search, 1 h TTL"| R[("Redis")]
+    API -->|"cache miss or Redis down"| TMDB["TMDB API"]
+```
 
-## Architecture
+1. The user registers or logs in. The API hashes passwords with bcryptjs and returns a JWT that expires after 5 hours. The client keeps it in `localStorage` and signs out when it expires.
+2. On a watchlist page, the search box waits for a 500 ms pause in typing, then calls `GET /api/movies/search`. The API checks Redis, calls TMDB on a miss, and caches the trimmed result (id, title, poster path, release date) for one hour.
+3. Adding a movie stores its TMDB id, title and poster path inside the watchlist document, so a list renders without calling TMDB again.
 
-FilmFolio is organized as a React frontend and an Express backend connected through a REST API.
+## Engineering notes
 
-- **Frontend:** React with Vite, React Router, Axios, Framer Motion, and Tailwind CSS
-- **Backend:** Node.js with Express 5.1, Mongoose, JWT, bcryptjs, and express-validator
-- **Data:** MongoDB Atlas for application data; TMDB for movie metadata
-- **Caching:** Redis with a cache-aside strategy and a one-hour TTL; requests fall back to TMDB when cached data is unavailable
-- **Deployment:** Docker and GitHub Actions for CI/CD; backend deployed to Google Cloud Run in `asia-east1`, with the frontend deployed on Vercel
+**Debounced search, measured.** The 500 ms trailing debounce, together with aborting the previous request on each new term, is what keeps per-keystroke requests from reaching the API. I tested it with Playwright on production builds with and without the debounce, using 25 queries, three typing speeds and three seeds. It cut search requests by 85.8% overall and by 81.1% for the slowest typists, and every run still sent the final search term. Slow typists gain less because any pause over 500 ms fires a request for a partial term. These are lab numbers from synthetic typing, not production traffic. Method, raw data and caveats: [benchmarks/debounce/REPORT.md](benchmarks/debounce/REPORT.md).
 
-## Engineering highlights
+**Redis cache-aside that fails open.** Search results are keyed by page and lowercased query and expire after an hour. The Redis client uses a 5 s connect timeout, a 3 s command timeout and at most two reconnect attempts, so an outage costs a cache miss, and search keeps working directly against TMDB. A cached entry that fails validation is deleted and treated as a miss. TMDB calls are aborted after 7 s and return `504`, while other TMDB failures return `502`. The trade-off is that cached results can be up to an hour old, which is fine for movie metadata.
 
-### Cache-aside movie search
+**Atomic watchlist writes.** Adding a movie is one `findOneAndUpdate`. Its filter requires that the list belongs to the user, does not already contain the movie (`$ne`) and has fewer than 500 movies, and its update is a `$push`. Two concurrent adds of the same movie cannot both succeed, and there is no read-modify-write window. Removal is a single `$pull`.
 
-Movie search results are checked in Redis before the application calls TMDB. Successful responses are cached for one hour, reducing repeated external requests. If Redis is unavailable, the backend continues by requesting the data directly from TMDB.
+**Deploys only shift traffic after a health check.** Every pull request runs the tests and boots the Docker image against a `mongo:8` container. On `main`, Cloud Build builds an image tagged with the commit SHA, and Cloud Run deploys it as a tagged revision with no traffic. The job then calls `/api/keep-alive`, which returns 200 only once MongoDB is connected, and moves 100% of traffic only if that passes. GitHub authenticates to Google Cloud with Workload Identity Federation, with the older service-account key kept as a fallback during the migration.
 
-### Search and interface performance
+**Rate limits that survive a Redis outage.** Login and registration allow 10 attempts per IP every 15 minutes, and search allows 60 requests per user per minute. Counters are incremented with a Lua script in Redis, so they are shared across Cloud Run instances. If Redis is down, each instance falls back to its own in-memory counter, which makes the limit looser but keeps it in place.
 
-The frontend debounces search input so it does not issue a request for every keystroke. A Playwright benchmark found that the 500 ms debounce cuts search requests by 81% for slow typists and 85.8% overall ([method and results](benchmarks/debounce/REPORT.md)). Optimistic updates make watchlist interactions feel immediate while the backend processes the request.
+## Project layout
 
-### Authentication and security
+```
+FilmFolio/
+  frontend/     submodule: React 19 + Vite client (filmfolio-frontend)
+  backend/      submodule: Express 5 + Mongoose API (filmfolio-backend)
+  benchmarks/
+    debounce/   Playwright harness, raw runs and report for the search debounce
+  docs/         README screenshot
+```
 
-- Stateless JWT authentication
-- Password hashing with bcryptjs
-- Request validation with express-validator
-- CORS protection
-- Environment variables for secrets and deployment configuration
+Each submodule has its own README, tests and history: [filmfolio-frontend](https://github.com/mendresvon/filmfolio-frontend) and [filmfolio-backend](https://github.com/mendresvon/filmfolio-backend).
 
-### Cloud delivery
+## Running locally
 
-The services are containerized with Docker. GitHub Actions builds images tagged with the commit SHA and deploys the backend to Cloud Run, giving the project a repeatable path from code change to production deployment.
-
-## Repository structure
-
-This repository connects the application’s two main services as Git submodules:
-
-- [`frontend/`](https://github.com/mendresvon/filmfolio-frontend) — React single-page application
-- [`backend/`](https://github.com/mendresvon/filmfolio-backend) — Express REST API
-- `.gitmodules` — submodule configuration
-
-## Getting started
-
-### Prerequisites
-
-- Node.js 24 LTS. The frontend and backend `.nvmrc` files specify the tested version.
-- A MongoDB instance, local or hosted
-- A Redis instance (optional; the backend falls back to direct TMDB requests)
-- A [TMDB API key](https://www.themoviedb.org/settings/api)
-
-### Clone the project
+Requires Node.js 24, MongoDB, and a [TMDB API key](https://www.themoviedb.org/settings/api). Redis is optional.
 
 ```bash
 git clone --recurse-submodules https://github.com/mendresvon/FilmFolio.git
-cd FilmFolio
-```
-
-### Run the backend
-
-```bash
-cd backend
+cd FilmFolio/backend
 npm ci
 ```
 
-Create a `.env` file:
+Create `backend/.env`:
 
 ```env
 PORT=3001
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret_key
-TMDB_API_KEY=your_tmdb_api_key
-REDIS_URL=your_redis_url
+MONGO_URI=mongodb://localhost:27017/filmfolio
+JWT_SECRET=change-me
+TMDB_API_KEY=your_tmdb_key
+REDIS_URL=redis://localhost:6379
 ```
 
-Then start the development server:
-
 ```bash
-npm run dev
-```
+npm run dev                 # API on http://localhost:3001
 
-### Run the frontend
-
-In a second terminal:
-
-```bash
-cd frontend
+# second terminal
+cd FilmFolio/frontend
 npm ci
-npm run dev
+npm run dev                 # app on http://localhost:5173
 ```
 
-The development servers run at:
+Vite proxies `/api` to the local backend. Run `npm test` in either submodule for its tests.
 
-- Frontend: `http://localhost:5173`
-- Backend API: `http://localhost:3001`
+## Status & boundaries
 
-Vite forwards `/api` requests to the local backend. Set `VITE_API_URL` in `frontend/.env.local` to use a different API. Include `/api` at the end of the URL.
-
-The [public app](https://filmfolio-mu.vercel.app/) uses the production API. For Vercel preview builds, use a separate staging API.
-
-## Roadmap
-
-- User reviews and ratings
-- Personalized movie recommendations
-- Social sharing for watchlists
-- Progressive Web App support
-
-## License
-
-This project is licensed under the ISC License.
-
-## Built by
-
-[Von Breznev A. Mendres](https://github.com/mendresvon)
+- **Working and deployed.** The frontend is live on Vercel and the API on Cloud Run. The backend has 71 tests and the frontend has 7.
+- **One owner per list.** Watchlists belong to a single account. There is no sharing or collaboration yet.
+- **Changes wait for the server.** Adding or removing a movie updates the list after the API confirms it. The UI does not update optimistically.
+- **Token in `localStorage`.** This is simple, but it leaves the JWT readable by any script running on the page. There is no refresh token, so users log in again after 5 hours.
+- **No frontend CI.** Vercel builds the frontend. Its lint and tests run locally only.
+- **Next:** a discovery feed for my sister, so she can browse instead of searching by title.
