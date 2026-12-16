@@ -2,7 +2,7 @@
 
 A movie watchlist app with TMDB search, built so my sister and I stop losing track of what we want to watch together.
 
-[Live](https://filmfolio-mu.vercel.app/) · [Demo](https://youtu.be/T5hhrOQvQP8) · [Portfolio](https://von-mendres-portfolio.vercel.app/#work)
+[Live](https://filmfolio-mu.vercel.app/) · [Demo](https://youtu.be/T5hhrOQvQP8) · [Portfolio](https://vonmendres.com/#work)
 
 ![FilmFolio landing page with its login card over a wall of movie posters](docs/screenshot.jpg)
 
